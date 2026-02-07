@@ -11,13 +11,22 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])
         ->name('admin.dashboard');
 
-    Route::get('/posts', [AdminPostController::class, 'index'])
+    Route::get('/admin/posts', [AdminPostController::class, 'index'])
         ->name('admin.posts');
 
-    Route::post('/posts/{post}/approve', [AdminPostController::class, 'approve'])
+    Route::get('/admin/posts/pending', [AdminPostController::class, 'pending'])
+        ->name('admin.posts.pending');
+
+    Route::get('/admin/posts/approved', [AdminPostController::class, 'approved'])
+        ->name('admin.posts.approved');
+
+    Route::get('/admin/posts/rejected', [AdminPostController::class, 'rejected'])
+        ->name('admin.posts.rejected');
+
+    Route::post('/admin/posts/{post}/approve', [AdminPostController::class, 'approve'])
         ->name('admin.posts.approve');
 
-    Route::post('/posts/{post}/reject', [AdminPostController::class, 'reject'])
+    Route::post('/admin/posts/{post}/reject', [AdminPostController::class, 'reject'])
         ->name('admin.posts.reject');
 });
 
