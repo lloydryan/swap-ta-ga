@@ -75,10 +75,21 @@
                 </button>
             </form>
 
-            <form method="POST" action="{{ route('admin.posts.reject', $post) }}">
+            <form method="POST" action="{{ route('admin.posts.disapprove', $post) }}">
                 @csrf
                 <button class="px-3 py-1 bg-red-600 text-white rounded">
-                    Reject
+                    Disapprove
+                </button>
+            </form>
+        </div>
+    @endif
+
+    @if ($adminActions && $post->status === 'approved')
+        <div class="px-4 py-3 border-t flex gap-2">
+            <form method="POST" action="{{ route('admin.posts.disapprove', $post) }}">
+                @csrf
+                <button class="px-3 py-1 bg-red-600 text-white rounded">
+                    Disapprove
                 </button>
             </form>
         </div>

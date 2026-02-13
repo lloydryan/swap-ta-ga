@@ -31,7 +31,7 @@
                 <x-post-card
                     :post="$post"
                     show-status
-                    :admin-actions="request()->routeIs('admin.posts.pending')"
+                    :admin-actions="request()->routeIs('admin.posts.pending') || request()->routeIs('admin.posts.approved')"
                 />
             @empty
                 <p class="text-center text-gray-500">

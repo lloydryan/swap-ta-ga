@@ -30,6 +30,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::post('/admin/posts/{post}/reject', [AdminPostController::class, 'reject'])
         ->name('admin.posts.reject');
+
+    Route::post('/admin/posts/{post}/disapprove', [AdminPostController::class, 'disapprove'])
+        ->name('admin.posts.disapprove');
 });
 
 Route::middleware(['auth'])->group(function () {

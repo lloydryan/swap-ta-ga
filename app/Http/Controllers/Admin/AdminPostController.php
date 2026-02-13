@@ -55,4 +55,11 @@ class AdminPostController extends Controller
 
         return back()->with('success', 'Post rejected.');
     }
+
+    public function disapprove(Post $post)
+    {
+        $post->update(['status' => 'rejected']);
+
+        return back()->with('success', 'Post disapproved.');
+    }
 }
