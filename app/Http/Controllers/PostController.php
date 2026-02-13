@@ -64,7 +64,7 @@ class PostController extends Controller
 
      public function feed()
     {
-        $posts = Post::with(['media', 'user'])
+        $posts = Post::with(['user','media','offers.user','transaction'])
             ->where('status', 'approved')
             ->latest()
             ->get();
@@ -72,10 +72,9 @@ class PostController extends Controller
         return view('posts.feed', compact('posts'));
     }
 
-    // LOGGED-IN USER POSTS
     public function myPosts()
     {
-        $posts = Post::with('media')
+        $posts = Post::with(['user','media','offers.user','transaction'])
             ->where('user_id', auth()->id())
             ->latest()
             ->get();

@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminPostController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\OfferController;
+use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -36,6 +38,15 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/posts/create', [PostController::class, 'create'])->name('posts.create');
     Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
+
+    // OFFERS (COMMENTS)
+    Route::post('/posts/{post}/offers', [OfferController::class, 'store'])->name('offers.store');
+    Route::post('/offers/{comment}/accept', [OfferController::class, 'accept'])->name('offers.accept');
+    Route::post('/offers/{comment}/decline', [OfferController::class, 'decline'])->name('offers.decline');
+
+    // TRANSACTION
+    Route::post('/transactions/{transaction}/proof', [TransactionController::class, 'submitProof'])
+        ->name('transactions.proof');
 });
 
 

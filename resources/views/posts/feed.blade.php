@@ -8,6 +8,7 @@
 
             @forelse ($posts as $post)
                 <x-post-card :post="$post" />
+                <x-post-offers :post="$post" />
             @empty
                 <p class="text-center text-gray-500">
                     No posts yet.

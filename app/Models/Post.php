@@ -33,4 +33,15 @@ class Post extends Model
     {
         return $this->hasMany(PostMedia::class);
     }
+
+    public function offers()
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    public function transaction()
+    {
+        return $this->hasOne(Transaction::class);
+    }
+
 }
