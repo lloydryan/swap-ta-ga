@@ -9,7 +9,7 @@ class PostMedia extends Model
     protected $fillable = [
         'post_id',
         'file_path',
-        'file_type',
+        'media_type',
     ];
 
     public function post()
@@ -17,3 +17,4 @@ class PostMedia extends Model
         return $this->belongsTo(Post::class);
     }
 }
+
